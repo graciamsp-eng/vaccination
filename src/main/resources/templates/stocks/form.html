@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Stock')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h2 class="mb-3" th:text="${stockForm.id == null} ? 'Approvisionnement' : 'Correction d\'inventaire'">Stock</h2>
+<form th:action="@{/stocks/enregistrer}" th:object="${stockForm}" method="post" class="card card-body">
+    <input type="hidden" th:field="*{id}">
+    <div th:if="${stockForm.id == null}">
+        <div class="mb-3">
+            <label class="form-label">Centre de santé</label>
+            <select th:field="*{centreId}" class="form-select" th:classappend="${#fields.hasErrors('centreId')} ? 'is-invalid'">
+                <option value="">-- Choisir --</option>
+                <option th:each="c : ${centres}" th:value="${c.id}" th:text="${c.nom}">Centre</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{centreId}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Vaccin</label>
+            <select th:field="*{vaccinId}" class="form-select" th:classappend="${#fields.hasErrors('vaccinId')} ? 'is-invalid'">
+                <option value="">-- Choisir --</option>
+                <option th:each="v : ${vaccins}" th:value="${v.id}" th:text="${v.nom}">Vaccin</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{vaccinId}"></div>
+        </div>
+    </div>
+    <div th:if="${stockForm.id != null}">
+        <input type="hidden" th:field="*{centreId}">
+        <input type="hidden" th:field="*{vaccinId}">
+        <p class="text-muted">Le centre et le vaccin ne peuvent pas être modifiés ; la quantité saisie remplace l'ancienne.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champNombre(${stockForm.id == null ? 'Quantité à ajouter' : 'Quantité réelle en stock'},'quantite')}"></div></div>
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champNombre('Seuil d\'alerte','seuilAlerte')}"></div></div>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-success">Enregistrer</button>
+        <a th:href="@{/stocks}" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

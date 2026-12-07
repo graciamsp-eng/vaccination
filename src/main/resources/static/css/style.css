@@ -1,0 +1,7 @@
+body { background: #f4f7f4; }
+.table th a { color: inherit; }
+@media print {
+  .no-print, nav, .navbar { display: none !important; }
+  body { background: #fff; }
+  .card { border: none !important; }
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Journal')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h2 class="mb-3">Journal des actions</h2>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Date et heure</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead>
+    <tbody>
+    <tr th:each="j : ${pg.content}">
+        <td th:text="${#temporals.format(j.dateHeure,'dd/MM/yyyy HH:mm:ss')}">date</td>
+        <td th:text="${j.utilisateur}">user</td>
+        <td><span class="badge bg-secondary" th:text="${j.action}">ACTION</span></td>
+        <td th:text="${j.details}">details</td>
+    </tr>
+    <tr th:if="${pg.empty}"><td colspan="4" class="text-center text-muted">Journal vide.</td></tr>
+    </tbody>
+</table>
+<nav th:replace="~{fragments/layout :: pagination(${pg}, '/journal')}"></nav>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

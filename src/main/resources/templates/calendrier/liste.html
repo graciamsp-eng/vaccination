@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Calendrier vaccinal')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Calendrier vaccinal</h2>
+    <a th:href="@{/calendrier/nouveau}" class="btn btn-success">+ Nouvelle dose</a>
+</div>
+<p class="text-muted">Âge minimum (règle R1) et intervalle minimal avec la dose précédente (règle R2) sont contrôlés à chaque vaccination.</p>
+<table class="table table-striped table-hover">
+    <thead><tr><th>Vaccin</th><th>Dose</th><th>Âge minimum</th><th>Âge recommandé</th><th>Intervalle min.</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    <tr th:each="c : ${lignes}">
+        <td th:text="${c.vaccin.nom}">BCG</td>
+        <td th:text="${c.numeroDose}">1</td>
+        <td th:text="${c.ageMinimumLibelle}">Naissance</td>
+        <td th:text="${c.ageRecommandeLibelle}">Naissance</td>
+        <td th:text="${c.intervalleMinJours} + ' j'">0 j</td>
+        <td class="text-end">
+            <a th:href="@{/calendrier/{id}/modifier(id=${c.id})}" class="btn btn-sm btn-outline-primary">Modifier</a>
+            <form th:replace="~{fragments/layout :: supprimer('/calendrier/' + ${c.id} + '/supprimer')}"></form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(lignes)}"><td colspan="6" class="text-center text-muted">Calendrier vide.</td></tr>
+    </tbody>
+</table>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

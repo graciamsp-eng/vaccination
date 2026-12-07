@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Enfants en retard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h2 class="mb-3">Enfants en retard de vaccination</h2>
+<p class="text-muted">Doses dont l'âge recommandé est dépassé et qui n'ont pas été administrées. Les retards les plus longs sont en tête.</p>
+<table class="table table-striped table-hover align-middle">
+    <thead><tr><th>Enfant</th><th>Parent à contacter</th><th>Vaccin</th><th>Dose</th><th>Retard</th><th class="text-end">Action</th></tr></thead>
+    <tbody>
+    <tr th:each="r : ${retards}">
+        <td><a th:href="@{/carnet/{id}(id=${r.enfant.id})}" th:text="${r.enfant.nomComplet}">Enfant</a></td>
+        <td th:text="${r.enfant.parent.nomComplet + ' - ' + r.enfant.parent.telephone}">Parent</td>
+        <td th:text="${r.calendrier.vaccin.nom}">Vaccin</td>
+        <td th:text="${r.calendrier.numeroDose}">1</td>
+        <td><span class="badge bg-danger" th:text="${r.joursRetard} + ' jours'">10 jours</span></td>
+        <td class="text-end"><a class="btn btn-sm btn-success" th:href="@{/doses/nouveau(enfantId=${r.enfant.id},calendrierId=${r.calendrier.id})}">Vacciner</a></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(retards)}"><td colspan="6" class="text-center text-success">Aucun retard : tous les enfants sont à jour 🎉</td></tr>
+    </tbody>
+</table>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

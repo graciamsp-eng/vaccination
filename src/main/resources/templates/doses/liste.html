@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Vaccinations')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Doses administrées</h2>
+    <a th:href="@{/doses/nouveau}" class="btn btn-success">+ Enregistrer une dose</a>
+</div>
+<form th:action="@{/doses}" method="get" class="row g-2 mb-3">
+    <div class="col"><input name="q" th:value="${q}" class="form-control" placeholder="Rechercher (enfant ou vaccin)"></div>
+    <input type="hidden" name="tri" th:value="${tri}"><input type="hidden" name="sens" th:value="${sens}">
+    <div class="col-auto"><button class="btn btn-outline-success">Rechercher</button></div>
+</form>
+<table class="table table-striped table-hover align-middle">
+    <thead><tr>
+        <th th:replace="~{fragments/layout :: entete('Date','dateAdministration','/doses')}"></th>
+        <th th:replace="~{fragments/layout :: entete('Enfant','enfant.nom','/doses')}"></th>
+        <th>Vaccin</th><th>Dose</th><th>Lot</th><th>Centre</th><th>Agent</th><th class="text-end">Action</th>
+    </tr></thead>
+    <tbody>
+    <tr th:each="d : ${pg.content}">
+        <td th:text="${#temporals.format(d.dateAdministration,'dd/MM/yyyy')}">01/01/2026</td>
+        <td><a th:href="@{/carnet/{id}(id=${d.enfant.id})}" th:text="${d.enfant.nomComplet}">Enfant</a></td>
+        <td th:text="${d.vaccin.nom}">Vaccin</td>
+        <td th:text="${d.numeroDose}">1</td>
+        <td th:text="${d.numeroLot}">LOT</td>
+        <td th:text="${d.centre.nom}">Centre</td>
+        <td th:text="${d.agent}">agent</td>
+        <td class="text-end"><form th:replace="~{fragments/layout :: annuler('/doses/' + ${d.id} + '/annuler')}"></form></td>
+    </tr>
+    <tr th:if="${pg.empty}"><td colspan="8" class="text-center text-muted">Aucune dose trouvée.</td></tr>
+    </tbody>
+</table>
+<nav th:replace="~{fragments/layout :: pagination(${pg}, '/doses')}"></nav>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

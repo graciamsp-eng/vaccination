@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Enfants')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Enfants</h2>
+    <a th:href="@{/enfants/nouveau}" class="btn btn-success">+ Nouvel enfant</a>
+</div>
+<form th:action="@{/enfants}" method="get" class="row g-2 mb-3">
+    <div class="col"><input name="q" th:value="${q}" class="form-control" placeholder="Rechercher (nom ou prénom)"></div>
+    <input type="hidden" name="tri" th:value="${tri}"><input type="hidden" name="sens" th:value="${sens}">
+    <div class="col-auto"><button class="btn btn-outline-success">Rechercher</button></div>
+</form>
+<table class="table table-striped table-hover align-middle">
+    <thead><tr>
+        <th th:replace="~{fragments/layout :: entete('Nom','nom','/enfants')}"></th>
+        <th th:replace="~{fragments/layout :: entete('Prénom','prenom','/enfants')}"></th>
+        <th th:replace="~{fragments/layout :: entete('Naissance','dateNaissance','/enfants')}"></th>
+        <th>Sexe</th><th>Parent</th><th class="text-end">Actions</th>
+    </tr></thead>
+    <tbody>
+    <tr th:each="e : ${pg.content}">
+        <td th:text="${e.nom}">Nom</td>
+        <td th:text="${e.prenom}">Prénom</td>
+        <td th:text="${#temporals.format(e.dateNaissance,'dd/MM/yyyy')}">01/01/2026</td>
+        <td th:text="${e.sexe.libelle}">M</td>
+        <td th:text="${e.parent.nomComplet}">Parent</td>
+        <td class="text-end text-nowrap">
+            <a th:href="@{/carnet/{id}(id=${e.id})}" class="btn btn-sm btn-success">Carnet</a>
+            <a th:href="@{/doses/nouveau(enfantId=${e.id})}" class="btn btn-sm btn-outline-success">Vacciner</a>
+            <a th:href="@{/enfants/{id}/modifier(id=${e.id})}" class="btn btn-sm btn-outline-primary">Modifier</a>
+            <form th:replace="~{fragments/layout :: supprimer('/enfants/' + ${e.id} + '/supprimer')}"></form>
+        </td>
+    </tr>
+    <tr th:if="${pg.empty}"><td colspan="6" class="text-center text-muted">Aucun enfant trouvé.</td></tr>
+    </tbody>
+</table>
+<nav th:replace="~{fragments/layout :: pagination(${pg}, '/enfants')}"></nav>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

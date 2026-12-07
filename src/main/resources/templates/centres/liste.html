@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Centres de santé')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Centres de santé</h2>
+    <a th:href="@{/centres/nouveau}" class="btn btn-success">+ Nouveau centre</a>
+</div>
+<table class="table table-striped table-hover">
+    <thead><tr><th>Nom</th><th>Ville</th><th>Adresse</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    <tr th:each="c : ${centres}">
+        <td th:text="${c.nom}">Centre</td>
+        <td th:text="${c.ville}">Libreville</td>
+        <td th:text="${c.adresse}">Adresse</td>
+        <td class="text-end">
+            <a th:href="@{/centres/{id}/modifier(id=${c.id})}" class="btn btn-sm btn-outline-primary">Modifier</a>
+            <form th:replace="~{fragments/layout :: supprimer('/centres/' + ${c.id} + '/supprimer')}"></form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(centres)}"><td colspan="4" class="text-center text-muted">Aucun centre.</td></tr>
+    </tbody>
+</table>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

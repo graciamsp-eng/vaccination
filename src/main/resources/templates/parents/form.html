@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Parent')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h2 class="mb-3" th:text="${parent.id == null} ? 'Nouveau parent' : 'Modifier le parent'">Parent</h2>
+<form th:action="@{/parents/enregistrer}" th:object="${parent}" method="post" class="card card-body">
+    <input type="hidden" th:field="*{id}">
+    <div class="row">
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champTexte('Nom','nom')}"></div></div>
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champTexte('Prénom','prenom')}"></div></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champTexte('Téléphone','telephone')}"></div></div>
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champTexte('E-mail (facultatif)','email')}"></div></div>
+    </div>
+    <div th:replace="~{fragments/layout :: champTexte('Adresse (facultatif)','adresse')}"></div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-success">Enregistrer</button>
+        <a th:href="@{/parents}" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

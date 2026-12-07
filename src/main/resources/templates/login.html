@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Connexion')}"></head>
+<body class="d-flex align-items-center" style="min-height:100vh">
+<div class="container" style="max-width:420px">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h3 class="text-center text-success mb-1">💉 Suivi vaccinal</h3>
+            <p class="text-center text-muted">Carnet de santé numérique</p>
+            <div th:if="${param.error}" class="alert alert-danger">Identifiants incorrects.</div>
+            <div th:if="${param.logout}" class="alert alert-info">Vous êtes déconnecté.</div>
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Nom d'utilisateur</label>
+                    <input name="username" class="form-control" autofocus required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mot de passe</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button class="btn btn-success w-100">Se connecter</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

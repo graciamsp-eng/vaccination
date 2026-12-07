@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Parents')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Parents</h2>
+    <a th:href="@{/parents/nouveau}" class="btn btn-success">+ Nouveau parent</a>
+</div>
+<form th:action="@{/parents}" method="get" class="row g-2 mb-3">
+    <div class="col"><input name="q" th:value="${q}" class="form-control" placeholder="Rechercher (nom, prénom, téléphone)"></div>
+    <input type="hidden" name="tri" th:value="${tri}"><input type="hidden" name="sens" th:value="${sens}">
+    <div class="col-auto"><button class="btn btn-outline-success">Rechercher</button></div>
+</form>
+<table class="table table-striped table-hover">
+    <thead><tr>
+        <th th:replace="~{fragments/layout :: entete('Nom','nom','/parents')}"></th>
+        <th th:replace="~{fragments/layout :: entete('Prénom','prenom','/parents')}"></th>
+        <th th:replace="~{fragments/layout :: entete('Téléphone','telephone','/parents')}"></th>
+        <th>E-mail</th><th class="text-end">Actions</th>
+    </tr></thead>
+    <tbody>
+    <tr th:each="p : ${pg.content}">
+        <td th:text="${p.nom}">Nom</td>
+        <td th:text="${p.prenom}">Prénom</td>
+        <td th:text="${p.telephone}">Tél</td>
+        <td th:text="${p.email}">mail</td>
+        <td class="text-end">
+            <a th:href="@{/parents/{id}/modifier(id=${p.id})}" class="btn btn-sm btn-outline-primary">Modifier</a>
+            <form th:replace="~{fragments/layout :: supprimer('/parents/' + ${p.id} + '/supprimer')}"></form>
+        </td>
+    </tr>
+    <tr th:if="${pg.empty}"><td colspan="5" class="text-center text-muted">Aucun parent trouvé.</td></tr>
+    </tbody>
+</table>
+<nav th:replace="~{fragments/layout :: pagination(${pg}, '/parents')}"></nav>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

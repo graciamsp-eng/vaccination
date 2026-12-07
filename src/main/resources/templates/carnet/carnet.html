@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Carnet de vaccination')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <a th:href="@{${retour}}" class="btn btn-outline-secondary">← Retour</a>
+    <div>
+        <a th:if="${personnel}" th:href="@{/doses/nouveau(enfantId=${carnet.enfant.id})}" class="btn btn-outline-success">+ Vacciner</a>
+        <button type="button" class="btn btn-success" onclick="window.print()">🖨 Imprimer le carnet</button>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h3 class="text-success">Carnet de vaccination</h3>
+        <div class="row">
+            <div class="col-md-4"><strong>Enfant :</strong> <span th:text="${carnet.enfant.nomComplet}">Nom</span></div>
+            <div class="col-md-4"><strong>Né(e) le :</strong> <span th:text="${#temporals.format(carnet.enfant.dateNaissance,'dd/MM/yyyy')}">01/01/2026</span>
+                (<span th:text="${carnet.ageLibelle}">3 mois</span>)</div>
+            <div class="col-md-4"><strong>Sexe :</strong> <span th:text="${carnet.enfant.sexe.libelle}">M</span></div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-4"><strong>Parent :</strong> <span th:text="${carnet.enfant.parent.nomComplet}">Parent</span></div>
+            <div class="col-md-4"><strong>Téléphone :</strong> <span th:text="${carnet.enfant.parent.telephone}">074</span></div>
+            <div class="col-md-4"><strong>Doses faites :</strong> <span th:text="${carnet.nbFaites}">0</span>
+                &nbsp;|&nbsp; <strong>En retard :</strong> <span class="text-danger" th:text="${carnet.nbRetards}">0</span></div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered align-middle">
+    <thead class="table-light"><tr>
+        <th>Vaccin</th><th>Dose</th><th>Âge recommandé</th><th>Date d'administration</th><th>N° de lot</th><th>Centre</th><th>Statut</th>
+    </tr></thead>
+    <tbody>
+    <tr th:each="l : ${carnet.lignes}">
+        <td th:text="${l.calendrier.vaccin.nom}">BCG</td>
+        <td th:text="${l.calendrier.numeroDose}">1</td>
+        <td th:text="${l.calendrier.ageRecommandeLibelle}">Naissance</td>
+        <td th:text="${l.dose != null ? #temporals.format(l.dose.dateAdministration,'dd/MM/yyyy') : '—'}">—</td>
+        <td th:text="${l.dose != null ? l.dose.numeroLot : '—'}">—</td>
+        <td th:text="${l.dose != null ? l.dose.centre.nom : '—'}">—</td>
+        <td>
+            <span class="badge" th:classappend="'bg-' + ${l.statut.couleur}" th:text="${l.statut.libelle}">Fait</span>
+            <small class="text-danger" th:if="${l.statut.name() == 'EN_RETARD'}" th:text="'(' + ${l.joursRetard} + ' j)'"></small>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(carnet.lignes)}"><td colspan="7" class="text-center text-muted">Le calendrier vaccinal est vide.</td></tr>
+    </tbody>
+</table>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

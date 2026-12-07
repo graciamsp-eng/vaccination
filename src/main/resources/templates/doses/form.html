@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Enregistrer une dose')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h2 class="mb-3">Enregistrer une vaccination</h2>
+<form th:action="@{/doses/enregistrer}" th:object="${doseForm}" method="post" class="card card-body">
+    <div class="mb-3">
+        <label class="form-label">Enfant</label>
+        <select th:field="*{enfantId}" class="form-select" th:classappend="${#fields.hasErrors('enfantId')} ? 'is-invalid'">
+            <option value="">-- Choisir --</option>
+            <option th:each="e : ${enfants}" th:value="${e.id}"
+                    th:text="${e.nomComplet + ' (né(e) le ' + #temporals.format(e.dateNaissance,'dd/MM/yyyy') + ')'}">Enfant</option>
+        </select>
+        <div class="invalid-feedback" th:errors="*{enfantId}"></div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Vaccin et dose</label>
+        <select th:field="*{calendrierId}" class="form-select" th:classappend="${#fields.hasErrors('calendrierId')} ? 'is-invalid'">
+            <option value="">-- Choisir --</option>
+            <option th:each="c : ${calendrier}" th:value="${c.id}"
+                    th:text="${c.libelle + ' (âge minimum : ' + c.ageMinimumLibelle + ')'}">BCG - dose 1</option>
+        </select>
+        <div class="invalid-feedback" th:errors="*{calendrierId}"></div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Centre de santé (le stock de ce centre sera décrémenté)</label>
+        <select th:field="*{centreId}" class="form-select" th:classappend="${#fields.hasErrors('centreId')} ? 'is-invalid'">
+            <option value="">-- Choisir --</option>
+            <option th:each="c : ${centres}" th:value="${c.id}" th:text="${c.nom}">Centre</option>
+        </select>
+        <div class="invalid-feedback" th:errors="*{centreId}"></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champDate('Date d\'administration','dateAdministration')}"></div></div>
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champTexte('Numéro de lot','numeroLot')}"></div></div>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-success">Enregistrer</button>
+        <a th:href="@{/doses}" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

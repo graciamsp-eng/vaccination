@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Tableau de bord')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h2 class="mb-4">Tableau de bord</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md"><div class="card text-center h-100"><div class="card-body">
+        <div class="display-6" th:text="${ind.nbEnfants}">0</div><div class="text-muted">Enfants suivis</div></div></div></div>
+    <div class="col-6 col-md"><div class="card text-center h-100"><div class="card-body">
+        <div class="display-6" th:text="${ind.nbParents}">0</div><div class="text-muted">Parents</div></div></div></div>
+    <div class="col-6 col-md"><div class="card text-center h-100"><div class="card-body">
+        <div class="display-6" th:text="${ind.nbDoses}">0</div><div class="text-muted">Doses administrées</div></div></div></div>
+    <div class="col-6 col-md"><a th:href="@{/retards}" class="text-decoration-none"><div class="card text-center h-100 border-danger"><div class="card-body">
+        <div class="display-6 text-danger" th:text="${ind.nbEnfantsEnRetard}">0</div><div class="text-muted">Enfants en retard</div></div></div></a></div>
+    <div class="col-6 col-md"><div class="card text-center h-100 border-warning"><div class="card-body">
+        <div class="display-6 text-warning" th:text="${ind.nbAlertesStock}">0</div><div class="text-muted">Alertes de stock</div></div></div></div>
+</div>
+
+<div class="d-flex gap-2 mb-4">
+    <a th:href="@{/doses/nouveau}" class="btn btn-success">+ Enregistrer une vaccination</a>
+    <a th:href="@{/enfants/nouveau}" class="btn btn-outline-success">+ Nouvel enfant</a>
+</div>
+
+<h4>Stocks à surveiller</h4>
+<p th:if="${#lists.isEmpty(alertes)}" class="text-muted">Aucune alerte de stock.</p>
+<table th:unless="${#lists.isEmpty(alertes)}" class="table table-sm table-striped">
+    <thead><tr><th>Centre</th><th>Vaccin</th><th>Quantité</th><th>Seuil</th></tr></thead>
+    <tbody>
+    <tr th:each="s : ${alertes}">
+        <td th:text="${s.centre.nom}">Centre</td>
+        <td th:text="${s.vaccin.nom}">Vaccin</td>
+        <td><span class="badge bg-danger" th:text="${s.quantite}">0</span></td>
+        <td th:text="${s.seuilAlerte}">10</td>
+    </tr>
+    </tbody>
+</table>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

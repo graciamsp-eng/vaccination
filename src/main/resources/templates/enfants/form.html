@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Enfant')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container pb-5">
+<div th:replace="~{fragments/layout :: messages}"></div>
+<h2 class="mb-3" th:text="${enfantForm.id == null} ? 'Nouvel enfant' : 'Modifier l\'enfant'">Enfant</h2>
+<form th:action="@{/enfants/enregistrer}" th:object="${enfantForm}" method="post" class="card card-body">
+    <input type="hidden" th:field="*{id}">
+    <div class="row">
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champTexte('Nom','nom')}"></div></div>
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champTexte('Prénom','prenom')}"></div></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6"><div th:replace="~{fragments/layout :: champDate('Date de naissance','dateNaissance')}"></div></div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Sexe</label>
+            <select th:field="*{sexe}" class="form-select" th:classappend="${#fields.hasErrors('sexe')} ? 'is-invalid'">
+                <option value="">-- Choisir --</option>
+                <option th:each="s : ${T(ga.inptic.vaccination.entity.Sexe).values()}" th:value="${s}" th:text="${s.libelle}">M</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{sexe}"></div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Parent</label>
+        <select th:field="*{parentId}" class="form-select" th:classappend="${#fields.hasErrors('parentId')} ? 'is-invalid'">
+            <option value="">-- Choisir --</option>
+            <option th:each="p : ${parents}" th:value="${p.id}" th:text="${p.nomComplet + ' (' + p.telephone + ')'}">Parent</option>
+        </select>
+        <div class="invalid-feedback" th:errors="*{parentId}"></div>
+        <div class="form-text">Le parent n'existe pas encore ? <a th:href="@{/parents/nouveau}">Créer un parent</a></div>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-success">Enregistrer</button>
+        <a th:href="@{/enfants}" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
